@@ -21,6 +21,27 @@ jobs:
       - name: Test API
         run: |
           curl --fail --retry 15 --retry-all-errors --retry-delay 2 http://127.0.0.1:8000/
+      - name: Test prediction
+        run: |
+          curl --fail http://127.0.0.1:8000/predict \
+            -H "Content-Type: application/json" \
+            -d '{
+              "Age": 55,
+              "RestingBP": 130,
+              "Cholesterol": 240,
+              "FastingBS": 0,
+              "MaxHR": 150,
+              "Oldpeak": 1.5,
+              "Sex_M": 1,
+              "ChestPainType_ATA": 0,
+              "ChestPainType_NAP": 1,
+              "ChestPainType_TA": 0,
+              "RestingECG_Normal": 1,
+              "RestingECG_ST": 0,
+              "ExerciseAngina_Y": 0,
+              "ST_Slope_Flat": 0,
+              "ST_Slope_Up": 1
+            }'    
 
       - name: Debug container
         if: always()
