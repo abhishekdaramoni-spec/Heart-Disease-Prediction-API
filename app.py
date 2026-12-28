@@ -5,9 +5,9 @@ import pandas as pd
 
 app = FastAPI(title="Heart Disease Prediction API")
 
-model = joblib.load("/content/KNN_heart.pkl")
-scaler = joblib.load("/content/scaler.pkl")
-columns = joblib.load("/content/columns.pkl")
+model = joblib.load("KNN_heart.pkl")
+scaler = joblib.load("scaler.pkl")
+columns = joblib.load("columns.pkl")
 
 @app.get("/")
 def home():
