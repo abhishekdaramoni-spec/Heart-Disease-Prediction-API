@@ -1,1 +1,24 @@
+name: Docker Build and Test
 
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  docker-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t heart-api .
+
+      - name: Run Docker container
+        run: docker run -d -p 8000:8000 --name heart-api heart-api
+
+      - name: Test API
+        run: |
+          curl --fail --retry 15 --retry-delay 2 --retry-connrefused http://localhost:8000/
